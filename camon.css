@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* HIỆU ỨNG TRÁI TIM BAY */
+.heart {
+    position: fixed;
+    bottom: -50px;
+    color: #ff69b4;
+    font-size: 22px;
+    opacity: 0.8;
+    z-index: 1;
+    animation: fly 10s linear infinite;
+    pointer-events: none;
+    text-shadow: 2px 2px 4px white, 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes fly {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* KHUNG THÔNG BÁO CẢM ƠN */
+.thank-you-card {
+    background: white;
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 3px solid #f06292;
+    z-index: 10;
+    max-width: 500px;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.thank-you-card h1 {
+    font-family: 'Dancing Script', cursive;
+    color: #d81b60;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.thank-you-card p {
+    color: #ad1457;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 30px;
+    background: linear-gradient(45deg,#ff4d88,#d81b60);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4);
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>12C10 - TRI ÂN NHỮNG ĐÓA HỒNG</title>
+    <link rel="stylesheet" href="baotuong.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* MENU */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(45deg,#ff4d88,#d81b60);
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar a {
+            color: white;
+            margin: 0 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #ffe6f0;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+<audio id="bg-music" loop>
+    <source src="nhac.mp4" type="audio/mp4">
+</audio>
+
+<button id="music-btn" onclick="toggleMusic()"
+    style="position: fixed; bottom: 20px; right: 20px;
+           padding: 12px 18px; border: none;
+           background: linear-gradient(45deg,#ff4d88,#d81b60);
+           color: white; border-radius: 30px;
+           cursor: pointer; font-size: 16px;
+           box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+           transition: 0.3s; z-index: 2000;">
+    🎵 Bật Nhạc
+</button>
+
+<script>
+    // GOM HẾT LOGIC VÀO ĐÂY CHO ÔNG DỄ QUẢN LÝ
+    window.onload = function() {
+        let music = document.getElementById("bg-music");
+        let btn = document.getElementById("music-btn");
+        let video = document.getElementById("kiniemVideo");
+        let isPlaying = false;
+
+        // Hàm bật/tắt nhạc thủ công
+        window.toggleMusic = function() {
+            if (!isPlaying) {
+                music.play();
+                btn.innerHTML = "⏸ Tắt Nhạc";
+                isPlaying = true;
+            } else {
+                music.pause();
+                btn.innerHTML = "🎵 Bật Nhạc";
+                isPlaying = false;
+            }
+        }
+
+        // Tắt nhạc khi video chạy
+        video.onplay = function() {
+            music.pause();
+            btn.innerHTML = "🎵 Bật Nhạc";
+            isPlaying = false;
+        };
+
+        // Bật lại nhạc khi video dừng/hết
+        video.onpause = video.onended = function() {
+            music.play();
+            btn.innerHTML = "⏸ Tắt Nhạc";
+            isPlaying = true;
+        };
+
+        // Hiệu ứng hover cho nút
+        btn.addEventListener("mouseover", () => btn.style.transform = "scale(1.1)");
+        btn.addEventListener("mouseout", () => btn.style.transform = "scale(1)");
+
+        // Tự phát khi click lần đầu
+        document.addEventListener("click", function autoPlay() {
+            if (!isPlaying && video.paused) { // Chỉ tự phát nhạc nếu video đang không chạy
+                music.play();
+                btn.innerHTML = "⏸ Tắt Nhạc";
+                isPlaying = true;
+            }
+            document.removeEventListener("click", autoPlay);
+        });
+    };
+</script>
+
+<div class="navbar">
+    <a href="#trangchu">Trang Chủ</a>
+    <a href="#tinhyeu">Tình Yêu</a>
+    <a href="#bayto">Lời Bày Tỏ</a>
+    <a href="#tamtinh">Tâm Tình</a>
+    <a href="#loihua">Lời Hứa</a>
+</div>
+
+<div class="header" id="trangchu">
+    <p style="letter-spacing: 3px; font-weight: bold;">INTERNATIONAL WOMEN'S DAY</p>
+    <h1>12C10 - Đóa Hồng Cuối Cấp</h1>
+</div>
+
+<div class="wall-container">
+
+    <div class="card large">
+        <div class="tag">Gửi Người Lái Đò</div>
+        <div class="photo-area" style="background-image: url('https://i.postimg.cc/xTzYK9LB/co-trang.jpg')"></div>
+        <div class="content">
+            <h3>Kính Gửi Cô Chủ Nhiệm</h3>
+            <p class="poem">
+                Năm cuối cấp, bao nhọc nhằn trên tóc<br>
+                Cô vẫn cười, nâng bước chúng em đi.<br>
+                Cảm ơn Cô - người mẹ hiền thầm lặng,<br>
+                Dành cả thanh xuân che chở tuổi xuân thì.
+            </p>
+        </div>
+    </div>
+
+    <div class="card medium" id="tinhyeu">
+        <div class="tag">Dành tặng Muse C10</div>
+        <div class="photo-area" style="background-image: url('https://i.postimg.cc/DyTFdt5y/nu-12C10.jpg')"></div>
+        <div class="content">
+            <h3>Sắc Hoa Tháng Ba</h3>
+            <p class="poem">
+                    C10 có những đóa hoa xinh<br>
+                    Rạng rỡ tươi vui đón bình minh.<br>
+                    Chẳng cần phấn sáp hay nhung lụa,<br>
+                    Vẫn khiến bao người phải lặng thinh!
+                </p>
+                <p>Chúc các nàng thơ lớp mình luôn xinh đẹp và đỗ nguyện vọng 1 nhé!</p>
+        </div>
+    </div>
+
+    <div class="card small" id="bayto">
+        <div class="tag">Bày Tỏ</div>
+        <div class="content">
+            <h3>Lời Muốn Nói</h3>
+            <p>Tháng ba về mang theo những tia nắng ấm áp và cả những cảm xúc khó tả của năm cuối cấp. Gửi đến những người phụ nữ tuyệt vời của 12C10 lời tri ân sâu sắc nhất vì đã luôn là mảnh ghép dịu dàng, rạng rỡ, làm nên một tập thể đầy gắn kết.</p>
+            <p>Cảm ơn các bạn đã cùng tụi tớ đi qua những ngày ôn thi mệt mỏi, những giờ ra chơi ngập tràn tiếng cười. Chúc cho những đóa hồng của lớp mình mãi luôn tự tin, kiên cường và gặt hái được mọi thành công trên con đường phía trước.</p>
+        </div>
+    </div>
+
+    <div class="card small" id="tamtinh">
+        <div class="tag">Little things</div>
+        <div class="photo-area-small" style="background-image: url('https://i.postimg.cc/2S9PJJdw/mot-chut-hai-huoc.jpg')"></div>
+        <div class="content">
+            <h3>Góc Nhỏ Tâm Tình</h3>
+            <p>Có ai nhớ những buổi chiều C10 cùng nhau trực nhật, những gói bánh tráng chia đôi hay những lúc cùng nhau "chiến đấu" với đống bài tập khó nhằn không?</p>
+            <p>8/3 này, chẳng có món quà nào quý giá hơn tình bạn chúng ta đã vun đắp suốt 3 năm qua. Cảm ơn phái nữ đã luôn là động lực để phe nam bớt "nhây" và nỗ lực hơn mỗi ngày!</p>
+        </div>
+    </div>
+
+    <div class="card medium" id="loihua">
+        <div class="tag">Team Nam 12C10</div>
+        <div class="photo-area" style="background-image: url('https://i.postimg.cc/mkGxjH34/nam-12C10.jpg')"></div>
+        <div class="content">
+            <h3>Lời Hứa Cánh Mày Râu</h3>
+            <p>Hôm nay 8/3, tụi tớ xin hứa: <br>
+                - Trực nhật thay 100%<br>
+                - Mua trà sữa không thiếu một ai<br>
+                - Luôn là "vệ sĩ" cho các bạn nữ C10!<br>
+                Mãi yêu các bạn!</p>
+        </div>
+    </div>
+
+</div>
+
+    <script>
+        for (let i = 0; i < 30; i++) {
+            let h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '❤';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random() * 6 + 4) + 's';
+            h.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(h);
+        }
+    </script>
+
+    <div class="wall-container">
+
+        <div class="card large">
+            <div class="tag">Memories</div>
+            <div class="photo-area" style="background-image: url('https://i.postimg.cc/L6HwsRNx/tap-the-12C10.jpg')"></div>
+            <div class="content">
+                <h3>Mùa Xuân Cuối Cùng</h3>
+                <p>Tháng 3 năm nay thật khác, vì chúng ta sắp phải xa nhau. Hãy để 8/3 này trở thành một mảnh ký ức lấp lánh nhất trong hành trình trưởng thành của 12C10.</p>
+            </div>
+        </div>
+
+        <div class="card small" style="display: flex; align-items: center; justify-content: center; text-align: center;">
+            <div class="content">
+                <h3>Happy 8/3</h3>
+                <p style="font-size: 1.2rem; color: #d81b60;">Chúc phái nữ 12C10: <br><b>Xinh đẹp - Tự tin - Thành công!</b></p>
+                <span style="font-size: 2rem;">💐🎁🎉</span>
+            </div>
+        </div>
+
+    </div>
+
+<div style="display:flex; gap:60px; max-width:1300px; margin:80px auto; padding:0 40px; align-items:flex-start;">
+    <div style="flex:1; text-align:center;">
+        <video id="kiniemVideo" controls style="width:520px; max-width:100%; border-radius:15px;">
+            <source src="videokiniem.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div style="flex:1; background:white; padding:30px; border-radius:20px; border:3px solid #ffd6e7; box-shadow:0 8px 20px rgba(0,0,0,0.08);">
+        <h2 style="color:#d81b60; margin-bottom:20px; text-align:center;">💌 Ba Năm Thanh Xuân</h2>
+        <p style="line-height:1.9;">Ba năm học dưới mái trường này tuy không dài, nhưng đủ để trở thành một phần thanh xuân đẹp nhất...</p>
+        <p style="line-height:1.9;">Có lúc cãi nhau, có lúc giận hờn, nhưng sau tất cả vẫn là một tập thể 12C10 đoàn kết...</p>
+        <p style="line-height:1.9;">Mai này mỗi người một nơi, mong rằng khi nhớ lại quãng thời gian này, chúng ta sẽ mỉm cười...</p>
+    </div>
+</div>
+
+<div style="max-width:650px; margin:80px auto; padding:30px; border:3px solid #ffc1da; border-radius:20px; background:#fffafa; box-shadow:0 8px 20px rgba(0,0,0,0.08);">
+    <h2 style="text-align:center; color:#d81b60; border-bottom:2px dashed #ffc1da; padding-bottom:10px; margin-bottom:25px; font-size:24px;">📖 HỘP THƯ GÓP Ý</h2>
+    <form action="camon.html">
+        <input type="text" placeholder="Họ và tên..." style="width:100%; padding:12px; margin-bottom:15px; border-radius:10px; border:1.5px solid #ffb6cf; font-size:14px;">
+        <textarea rows="4" placeholder="Viết góp ý của bạn tại đây..." style="width:100%; padding:12px; border-radius:10px; border:1.5px solid #ffb6cf; font-size:14px;"></textarea>
+        <button type="submit" style="margin-top:20px; width:100%; padding:12px; border:none; border-radius:25px; background:linear-gradient(45deg,#ff4d88,#d81b60); color:white; font-weight:bold; font-size:15px; cursor:pointer;">Gửi Góp Ý</button>
+    </form>
+</div>
+
+<footer style="text-align:center; padding: 20px; background: linear-gradient(45deg,#ff4d88,#d81b60); color: white; font-weight: bold; letter-spacing: 1px;">
+    <p>Thực hiện bởi nhóm 6 chú lùn ❤️</p>
+    <p> Thu Giang: Giám Đốc | Hồng Ngọc: Phó Giám Đốc | Nhật Quỳnh: Thư Kí</p>
+    <p> Thịnh Nguyễn, Đỗ Phong, Vĩnh Kì: Vệ Sĩ</p>
+</footer>
+
+</body>
+</html>

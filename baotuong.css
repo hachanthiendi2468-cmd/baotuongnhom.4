@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&family=Somsamith&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* TRÁI TIM HỒNG PHẤN CÓ ĐỔ BÓNG TRẮNG ĐỂ NỔI BẬT TRÊN NỀN */
+.heart {
+    position: fixed;
+    bottom: -50px;
+    color: #ff69b4; /* Hồng đậm hơn xíu để thấy rõ */
+    font-size: 22px;
+    opacity: 0.8;
+    z-index: 1;
+    animation: fly 10s linear infinite;
+    pointer-events: none;
+    /* Dòng này giúp trái tim có viền sáng, không bị lẫn vào nền hồng */
+    text-shadow: 2px 2px 4px white, 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes fly {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.header {
+    text-align: center;
+    padding: 80px 20px;
+    color: #d81b60;
+}
+
+.header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5.5rem;
+    margin: 0;
+    text-shadow: 3px 3px 0px white;
+}
+
+.wall-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.card {
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    border: 2px solid white;
+}
+
+/* MÀU NỀN CÁC KHUNG KHÁC NHAU - TƯƠI TẮN */
+.card:nth-child(1) { background: #fff9c4; } /* Vàng */
+.card:nth-child(2) { background: #f8bbd0; } /* Hồng */
+.card:nth-child(3) { background: #e1bee7; } /* Tím */
+.card:nth-child(4) { background: #c8e6c9; } /* Xanh lá */
+.card:nth-child(5) { background: #bbdefb; } /* Xanh dương */
+.card:nth-child(6) { background: #ffe0b2; } /* Cam */
+.card:nth-child(7) { background: #ffffff; border: 3px solid #f06292; }
+
+.card:hover {
+    transform: translateY(-15px) rotate(1deg);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.small { width: 320px; min-height: 280px; }
+.medium { width: 320px; min-height: 480px; }
+.large { width: 665px; min-height: 480px; }
+
+.photo-area, .photo-area-small {
+    width: 100%;
+    background-color: #fff;
+    background-size: cover;
+    background-position: center;
+}
+.photo-area { height: 250px; }
+.photo-area-small { height: 160px; }
+.large .photo-area { height: 320px; }
+
+.content { padding: 25px; }
+
+.content h3 {
+    margin: 0 0 15px 0;
+    color: #ad1457;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    border-bottom: 2px dashed #f8bbd0;
+}
+
+.poem {
+    font-style: italic;
+    line-height: 1.8;
+    color: #6a1b9a;
+    font-size: 1.1rem;
+}
+
+.tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ec407a;
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    border-radius: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    z-index: 10;
+}
+
+footer {
+    text-align: center;
+    padding: 60px;
+    color: #ad1457;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
